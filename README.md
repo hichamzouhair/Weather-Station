@@ -1,11 +1,11 @@
-# 🌤️ Weather Station — OOP C++ Project
+#  Weather Station — OOP C++ Project
 
 A C++ weather station simulation built using the **Observer Design Pattern**, developed as part of the Object-Oriented Programming course at Université Ibn Zohr Agadir.
 
-## 👨‍💻 Author
-- **Hicham Zouhair**
+##  Author
+- **Hicham ZOUHAIR**
 
-## 📋 Description
+##  Description
 
 This project simulates a weather station that provides **3 real-time displays**, automatically updated whenever new weather data is acquired by the `DonneesMeteo` object:
 
@@ -15,7 +15,7 @@ This project simulates a weather station that provides **3 real-time displays**,
 | `AffichageStatistiques` | Min / Max / Average of each measurement |
 | `AffichagePrevisions` | Simple forecast based on pressure trend |
 
-## 🏗️ System Architecture
+##  System Architecture
 
 The project follows the **Observer Pattern**:
 
@@ -25,7 +25,7 @@ StationMeteo  →  DonneesMeteo  →  AffichageConditions
                                →  AffichagePrevisions
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 StationMeteo/
@@ -39,7 +39,7 @@ StationMeteo/
 └── main.cpp                    # Entry point
 ```
 
-## ⚙️ How to Compile & Run
+##  How to Compile & Run
 
 ### Windows
 ```bash
@@ -53,9 +53,9 @@ g++ main.cpp DonneesMeteo.cpp StationMeteo.cpp AffichageConditions.cpp Affichage
 ./StationMeteo
 ```
 
-## 📦 Requirements
+##  Requirements
 - g++ compiler (MinGW on Windows)
 - C++11 or later
 
-## 🖥️ OS
+##  OS
 Windows
