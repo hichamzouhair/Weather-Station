@@ -1,61 +1,131 @@
-#  Weather Station — OOP C++ Project
+# Station météorologique
 
-A C++ weather station simulation built using the **Observer Design Pattern**, developed as part of the Object-Oriented Programming course at Université Ibn Zohr Agadir.
+**Simulation d'une station météorologique en C++ utilisant le patron de conception Observateur (Observer).**
 
-##  Author
-- **Hicham ZOUHAIR**
+## Présentation du projet
 
-##  Description
+Ce projet consiste à développer une simulation de station météorologique en C++ capable de collecter des données telles que la température, l'humidité et la pression atmosphérique, puis de transmettre automatiquement ces informations à différents affichages.
 
-This project simulates a weather station that provides **3 real-time displays**, automatically updated whenever new weather data is acquired by the `DonneesMeteo` object:
+Il repose sur le patron de conception **Observateur (Observer)**, qui permet de notifier automatiquement les différents affichages lorsqu'une nouvelle mesure météorologique est disponible.
 
-| Display | Description |
-|---|---|
-| `AffichageConditions` | Current temperature, humidity, and pressure |
-| `AffichageStatistiques` | Min / Max / Average of each measurement |
-| `AffichagePrevisions` | Simple forecast based on pressure trend |
+## Fonctionnalités
 
-##  System Architecture
+La simulation propose trois affichages qui se mettent automatiquement à jour lors de l'acquisition de nouvelles données météorologiques.
 
-The project follows the **Observer Pattern**:
+- **Affichage des conditions actuelles (`AffichageConditions`) :**
 
+  - Température actuelle.
+  - Humidité actuelle.
+  - Pression atmosphérique actuelle.
+
+- **Affichage des statistiques (`AffichageStatistiques`) :**
+
+  - Températures minimale, maximale et moyenne.
+  - Humidité minimale, maximale et moyenne.
+  - Pression minimale, maximale et moyenne.
+
+- **Affichage des prévisions (`AffichagePrevisions`) :**
+
+  - Estimation simple de l'évolution météorologique à partir des variations de pression atmosphérique.
+
+## Concepts et notions abordés
+
+- Programmation orientée objet en C++.
+- Classes abstraites et interfaces.
+- Héritage et polymorphisme.
+- Encapsulation.
+- Patron de conception Observateur (Observer).
+- Relations entre objets et communication entre composants.
+- Séparation des responsabilités.
+
+## Architecture du projet
+
+Le projet repose sur le patron de conception Observateur (Observer).
+
+Son fonctionnement s'organise autour de trois éléments principaux :
+
+1. **Sujet (`Sujet`) :** interface abstraite permettant de gérer les observateurs.
+2. **Observateur (`Observateur`) :** interface abstraite définissant le mécanisme de mise à jour.
+3. **Données météorologiques (`DonneesMeteo`) :** composant central qui conserve les mesures et notifie les différents affichages lorsqu'elles changent.
+
+Les trois affichages implémentent le rôle d'observateurs et reçoivent automatiquement les nouvelles mesures.
+
+## Structure du projet
+
+```text
+Weather-Station/
+│
+├── Observateur.h
+├── Sujet.h
+│
+├── DonneesMeteo.h
+├── DonneesMeteo.cpp
+│
+├── StationMeteo.h
+├── StationMeteo.cpp
+│
+├── AffichageConditions.h
+├── AffichageConditions.cpp
+│
+├── AffichageStatistiques.h
+├── AffichageStatistiques.cpp
+│
+├── AffichagePrevisions.h
+├── AffichagePrevisions.cpp
+│
+├── main.cpp
+├── .gitignore
+└── README.md
 ```
-StationMeteo  →  DonneesMeteo  →  AffichageConditions
-  (sensors)       (Subject)    →  AffichageStatistiques
-                               →  AffichagePrevisions
+
+## Technologies et outils utilisés
+
+| Technologie                 | Utilisation                    |
+| --------------------------- | ------------------------------ |
+| C++                         | Développement de la simulation |
+| C++11 ou version ultérieure | Norme du langage               |
+| g++                         | Compilation du programme       |
+| MinGW                       | Compilation sous Windows       |
+
+## Installation et exécution
+
+### Prérequis
+
+- Un compilateur C++ compatible avec C++11 ou une version ultérieure.
+- g++ (MinGW sous Windows).
+- Un terminal de commande.
+
+### Cloner le dépôt
+
+```bash
+git clone https://github.com/hichamzouhair/Weather-Station.git
+cd Weather-Station
 ```
 
-##  Project Structure
+### Compilation sous Windows
 
-```
-StationMeteo/
-├── Observateur.h               # Abstract Observer interface
-├── Sujet.h                     # Abstract Subject interface
-├── DonneesMeteo.h / .cpp       # Core data object (Subject)
-├── StationMeteo.h / .cpp       # Physical station simulation
-├── AffichageConditions.h / .cpp
-├── AffichageStatistiques.h / .cpp
-├── AffichagePrevisions.h / .cpp
-└── main.cpp                    # Entry point
-```
-
-##  How to Compile & Run
-
-### Windows
 ```bash
 g++ main.cpp DonneesMeteo.cpp StationMeteo.cpp AffichageConditions.cpp AffichageStatistiques.cpp AffichagePrevisions.cpp -o StationMeteo.exe
+```
+
+### Exécution sous Windows
+
+```bash
 StationMeteo.exe
 ```
 
-### Linux / macOS
+### Compilation sous Linux et macOS
+
 ```bash
 g++ main.cpp DonneesMeteo.cpp StationMeteo.cpp AffichageConditions.cpp AffichageStatistiques.cpp AffichagePrevisions.cpp -o StationMeteo
+```
+
+### Exécution sous Linux et macOS
+
+```bash
 ./StationMeteo
 ```
 
-##  Requirements
-- g++ compiler (MinGW on Windows)
-- C++11 or later
+## Auteur
 
-##  OS
-Windows
+**Hicham Zouhair**
